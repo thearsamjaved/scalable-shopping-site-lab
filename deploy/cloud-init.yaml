@@ -2,7 +2,7 @@
 # Configures each new VM Scale Set instance. Pass this file as the scale set's
 # custom data. Written for Ubuntu 24.04 LTS.
 #
-# BEFORE USE: set REPO_URL below to your GitHub repository (it must be public).
+# REPO_URL below must point to a public GitHub repository.
 #
 # Logs on the VM: /var/log/cloud-init-output.log and `journalctl -u shopping-site`
 
@@ -26,6 +26,8 @@ write_files:
       WorkingDirectory=/opt/shopping-site
       Environment=NODE_ENV=production
       Environment=PORT=80
+      # Set to true only while load testing: enables the CPU-heavy /api/stress
+      Environment=ENABLE_STRESS=false
       ExecStart=/usr/bin/node server.js
       # Lets the unprivileged user listen on port 80
       AmbientCapabilities=CAP_NET_BIND_SERVICE
@@ -42,7 +44,7 @@ write_files:
       set -euo pipefail
       export HOME=/root
 
-      REPO_URL="https://github.com/YOUR_USERNAME/YOUR_REPO.git"
+      REPO_URL="https://github.com/thearsamjaved/scalable-shopping-site-lab.git"
       BRANCH="main"
       APP_DIR="/opt/shopping-site"
 

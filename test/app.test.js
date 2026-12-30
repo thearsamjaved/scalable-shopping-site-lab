@@ -39,6 +39,10 @@ test('order total uses server prices, not client prices', async () => {
   assert.equal((await res.json()).total, 2 * 1400 + 4500);
 });
 
+test('stress endpoint is off by default', async () => {
+  assert.equal((await fetch(`${base}/api/stress`)).status, 404);
+});
+
 test('invalid orders are rejected', async () => {
   const item = { id: 'mug', quantity: 1 };
   const invalid = [

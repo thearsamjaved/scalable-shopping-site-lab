@@ -60,6 +60,18 @@ app.post('/api/orders', (req, res) => {
   });
 });
 
+// CPU-heavy request for autoscale load tests. Off unless ENABLE_STRESS=true, because
+// anyone who can reach it can slow the site down.
+if (process.env.ENABLE_STRESS === 'true') {
+  app.get('/api/stress', (req, res, next) => {
+    crypto.pbkdf2('stress', 'salt', 20_000, 64, 'sha512', (err) => {
+      if (err) return next(err);
+      res.set('Cache-Control', 'no-store');
+      res.json({ status: 'done', instance: os.hostname() });
+    });
+  });
+}
+
 // Serves /, /cart, /checkout and /orders from the matching .html files.
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 
