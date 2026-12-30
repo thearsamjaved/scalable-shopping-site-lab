@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - Shopping Site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/shop.js" defer></script>
+</head>
+<body data-page="checkout">
+  <header>
+    <a class="brand" href="/">Shopping Site</a>
+    <nav>
+      <a href="/">Shop</a>
+      <a href="/orders">Orders</a>
+      <a href="/cart">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Checkout</h1>
+    <p id="message" role="status"></p>
+    <div class="checkout" id="checkout" hidden>
+      <form id="checkout-form">
+        <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        <label>Delivery address <textarea name="address" autocomplete="street-address" rows="3" maxlength="300" required></textarea></label>
+        <p class="muted">Payment is collected on delivery.</p>
+        <button type="submit">Place order</button>
+      </form>
+      <section aria-label="Order summary" id="content"></section>
+    </div>
+  </main>
+  <footer>Served by <span id="instance">...</span></footer>
+</body>
+</html>

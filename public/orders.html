@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders - Shopping Site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/shop.js" defer></script>
+</head>
+<body data-page="orders">
+  <header>
+    <a class="brand" href="/">Shopping Site</a>
+    <nav>
+      <a href="/">Shop</a>
+      <a href="/orders">Orders</a>
+      <a href="/cart">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Orders</h1>
+    <p id="message" role="status"></p>
+    <div id="content"></div>
+  </main>
+  <footer>Served by <span id="instance">...</span></footer>
+</body>
+</html>
